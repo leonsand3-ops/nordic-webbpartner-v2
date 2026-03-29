@@ -1,0 +1,86 @@
+backend:
+  name: github
+  repo: leonsand3-ops/nordic-webbpartner-v2
+  branch: main
+  base_url: https://leon-cms-oauth.leonsand3.workers.dev
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "content"
+    label: "Sidinnehåll"
+    files:
+      - label: "Hemsidan"
+        name: "content"
+        file: "content.json"
+        fields:
+          - label: "Meta"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Titel", name: "title", widget: "string" }
+              - { label: "Beskrivning", name: "description", widget: "text" }
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Rad 1", name: "line1", widget: "string" }
+              - { label: "Rad 2", name: "line2", widget: "string" }
+              - { label: "Rad 3", name: "line3", widget: "string" }
+              - { label: "Ingress", name: "lead", widget: "text" }
+              - { label: "Primär CTA", name: "primaryCta", widget: "string" }
+              - { label: "Sekundär CTA", name: "secondaryCta", widget: "string" }
+              - { label: "Kort etikett", name: "cardMeta", widget: "string" }
+              - { label: "Kort rubrik", name: "cardTitle", widget: "text" }
+          - label: "Tjänster"
+            name: "services"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Markerat ord", name: "titleEm", widget: "string" }
+              - { label: "Titel resten", name: "titleRest", widget: "string" }
+              - { label: "Ingress", name: "copy", widget: "text" }
+          - label: "Process"
+            name: "process"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Titel prefix", name: "titlePrefix", widget: "string" }
+              - { label: "Markerat ord", name: "titleEm", widget: "string" }
+              - { label: "Titel suffix", name: "titleSuffix", widget: "string" }
+              - { label: "Ingress", name: "copy", widget: "text" }
+          - label: "Om oss"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Titel prefix", name: "titlePrefix", widget: "string" }
+              - { label: "Markerat ord", name: "titleEm", widget: "string" }
+              - { label: "Titel suffix", name: "titleSuffix", widget: "string" }
+              - { label: "Ingress", name: "copy", widget: "text" }
+              - { label: "Varumärke", name: "bodyBrand", widget: "string" }
+              - { label: "Brödtext", name: "bodyText", widget: "text" }
+          - label: "Kontakt"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Titel prefix", name: "titlePrefix", widget: "string" }
+              - { label: "Markerat ord", name: "titleEm", widget: "string" }
+              - { label: "Titel suffix", name: "titleSuffix", widget: "string" }
+              - { label: "Ingress", name: "copy", widget: "text" }
+              - { label: "Direkttext", name: "directText", widget: "text" }
+              - { label: "Telefon etikett", name: "phoneLabel", widget: "string" }
+              - { label: "Telefon", name: "phone", widget: "string" }
+              - { label: "E-post etikett", name: "emailLabel", widget: "string" }
+              - { label: "E-post", name: "email", widget: "string" }
+              - { label: "Offert rubrik", name: "offerTitle", widget: "string" }
+              - { label: "Offert text", name: "offerText", widget: "text" }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Copyright", name: "copyright", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "string" }

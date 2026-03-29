@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-content="meta.title">Nordic Webbpartner — Hemsidor som konverterar</title>
+  <meta name="description" content="Nordic Webbpartner bygger hemsidor för svenska SME-företag. Snabbt, professionellt och enkelt att redigera efteråt." data-content-attr="meta.description:content" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@300;400;600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Contrast notes:
+       --text on --bg ≈ >14:1
+       --muted on --bg ≈ >5:1
+       --accent on --bg ≈ >8:1 */
+    :root {
+      --bg: #07070e;
+      --surface: #111118;
+      --surface-2: #181824;
+      --surface-3: #202033;
+      --text: #f0ede6;
+      --muted: #8f90a3;
+      --soft: #56586e;
+      --accent: #00e5a0;
+      --accent-2: #4d7cfe;
+      --accent-dim: rgba(0, 229, 160, 0.12);
+      --accent-glow: rgba(0, 229, 160, 0.24);
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --shadow: 0 20px 80px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --nav-h: 74px;
+      --max: 1280px;
+      --display: "Bebas Neue", Impact, sans-serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --body: "Figtree", "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% -10%, rgba(77,124,254,0.08), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(0,229,160,0.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    @media (pointer: coarse) { body { cursor: auto; } }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    img { display: none; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    .noise,
+    .noise::before {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .noise::before {
+      content: "";
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .cursor-glow,
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-glow {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, rgba(0,229,160,0.03) 30%, transparent 70%);
+      mix-blend-mode: screen;
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(0,229,160,0.45);
+      border-radius: 50%;
+      transition: width .2s ease, height .2s ease, border-color .2s ease;
+    }
+    body.cursor-hover .cursor-ring { width: 50px; height: 50px; border-color: var(--accent); }
+    @media (pointer: coarse) { .cursor-glow, .cursor-dot, .cursor-ring { display:none; } }
+
+    .site {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      display: block;
+    }
+
+    .section {
+      padding: 110px 0;
+      position: relative;
+    }
+    .section-title {
+      margin: 18px 0 14px;
+      font-family: var(--display);
+      font-size: clamp(52px, 8vw, 110px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+    }
+    .section-title em {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--accent);
+      text-transform: none;
+    }
+    .section-copy {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      transition: background .35s ease, backdrop-filter .35s ease, border-color .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(7,7,14,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+    .brand-text {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      white-space: nowrap;
+    }
+    .brand-text span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a,
+    .nav-cta,
+    .mobile-link,
+    .tag,
+    .meta,
+    .stat-label,
+    .service-index,
+    .step-day,
+    .footer-meta,
+    .contact-link,
+    .button,
+    .ghost-button {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 11px;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #6affca);
+      color: #03110c;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset, 0 0 42px rgba(0,229,160,0.12);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover,
+    .button:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.1) inset, 0 14px 46px rgba(0,229,160,0.18); }
+    .ghost-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      transition: color .2s ease, transform .2s ease;
+    }
+    .ghost-button:hover { color: var(--text); transform: translateX(2px); }
+
+    .hamburger {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .hamburger-lines {
+      width: 18px;
+      height: 12px;
+      position: relative;
+    }
+    .hamburger-lines span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform .25s ease, opacity .25s ease, top .25s ease;
+    }
+    .hamburger-lines span:nth-child(1) { top: 0; }
+    .hamburger-lines span:nth-child(2) { top: 5px; }
+    .hamburger-lines span:nth-child(3) { top: 10px; }
+    .hamburger.active .hamburger-lines span:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .hamburger.active .hamburger-lines span:nth-child(2) { opacity: 0; }
+    .hamburger.active .hamburger-lines span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+    .mobile-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 20px;
+      right: 20px;
+      background: rgba(17,17,24,0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-link {
+      display: block;
+      padding: 14px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .mobile-link:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid;
+      align-items: center;
+      padding: 38px 0 90px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 36px;
+      align-items: end;
+    }
+    .hero-copy { max-width: 860px; }
+    .hero-title {
+      margin: 18px 0 18px;
+      font-family: var(--display);
+      font-size: clamp(86px, 16vw, 210px);
+      line-height: 0.84;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+    .hero-title em {
+      display: inline-block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+      text-transform: none;
+      transform: translateY(-4px);
+    }
+    .hero-title .line {
+      display: block;
+      white-space: nowrap;
+      animation: riseIn .8s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero-title .line:nth-child(2) { animation-delay: .08s; }
+    .hero-title .line:nth-child(3) { animation-delay: .16s; }
+    .hero-lead {
+      max-width: 560px;
+      margin: 0 0 34px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+      animation: fadeIn .8s .2s both;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      animation: fadeIn .8s .32s both;
+    }
+    .hero-side {
+      position: relative;
+      min-height: 420px;
+      display: grid;
+      align-items: end;
+    }
+    .kinetic-stack {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      perspective: 1000px;
+      pointer-events: none;
+    }
+    .kinetic-word {
+      position: absolute;
+      font-family: var(--display);
+      font-size: clamp(68px, 10vw, 144px);
+      line-height: .85;
+      color: rgba(240,237,230,0.06);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      animation: drift 12s ease-in-out infinite;
+    }
+    .kinetic-word:nth-child(1) { top: 5%; left: 8%; animation-delay: 0s; }
+    .kinetic-word:nth-child(2) { top: 28%; right: 0%; color: rgba(0,229,160,0.14); animation-delay: -4s; }
+    .kinetic-word:nth-child(3) { bottom: 10%; left: 16%; animation-delay: -8s; }
+
+    .hero-card {
+      margin-left: auto;
+      width: min(100%, 410px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -10%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(0,229,160,0.15), transparent 65%);
+      filter: blur(12px);
+    }
+    .hero-card .meta {
+      color: var(--accent);
+      font-size: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-card h2 {
+      margin: 18px 0 16px;
+      font-size: 22px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .mini {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .mini strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: .04em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .mini span { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .marquee {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(17,17,24,0.82);
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+      will-change: transform;
+    }
+    .marquee span {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee span::after {
+      content: "•";
+      color: var(--soft);
+      font-size: 14px;
+    }
+
+    .services-head,
+    .process-head,
+    .about-head,
+    .contact-head {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .services-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .service {
+      position: relative;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+        var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .service:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,229,160,0.28);
+      box-shadow: 0 18px 54px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,229,160,0.08) inset;
+    }
+    .service::before {
+      content: "";
+      position: absolute;
+      inset: auto -30% -40% auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(0,229,160,0.14), transparent 70%);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .service:hover::before { opacity: 1; }
+    .service.large { grid-column: span 6; min-height: 260px; }
+    .service.small { grid-column: span 3; min-height: 220px; }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-dim);
+      margin-bottom: 52px;
+    }
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .service-index {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 10px;
+      color: var(--soft);
+    }
+    .service h3 {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: .9;
+      letter-spacing: .03em;
+    }
+    .service p {
+      margin: 0;
+      max-width: 42ch;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .stats-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 58px 22px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: 0; }
+    .stat-value {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(58px, 8vw, 96px);
+      line-height: .86;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .process-timeline {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+    .process-timeline::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0,229,160,0.28), rgba(255,255,255,0.08), rgba(0,229,160,0.28));
+      z-index: 0;
+    }
+    .step {
+      position: relative;
+      z-index: 1;
+      padding: 0 10px;
+    }
+    .step-orb {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(0,229,160,0.24);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 0 10px rgba(7,7,14,1);
+    }
+    .step-day {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      margin-bottom: 10px;
+    }
+    .step h3 {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-size: 34px;
+      line-height: .95;
+      letter-spacing: .03em;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 30ch;
+    }
+
+    .about-grid {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .about-panel,
+    .about-stack {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      overflow: hidden;
+    }
+    .about-panel {
+      padding: 34px;
+      position: relative;
+    }
+    .about-panel::after {
+      content: "STUDIO";
+      position: absolute;
+      right: 24px;
+      bottom: 8px;
+      font-family: var(--display);
+      font-size: clamp(68px, 11vw, 160px);
+      line-height: .8;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+    .about-panel p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+      max-width: 60ch;
+    }
+    .about-panel strong { color: var(--text); }
+    .about-stack {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      background: linear-gradient(180deg, rgba(0,229,160,0.04), rgba(255,255,255,0.01));
+    }
+    .about-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .about-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+    .about-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .tags {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .contact-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-panel,
+    .form-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.012));
+      overflow: hidden;
+    }
+    .contact-panel { padding: 28px; }
+    .contact-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .contact-links {
+      margin-top: 26px;
+      display: grid;
+      gap: 12px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      font-size: 11px;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .contact-link:hover { border-color: rgba(0,229,160,0.24); color: var(--text); transform: translateX(3px); }
+    .contact-link svg {
+      width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+    .contact-cta {
+      margin-top: 30px;
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0,229,160,0.13), rgba(77,124,254,0.1));
+      border: 1px solid rgba(0,229,160,0.15);
+    }
+    .contact-cta h3 {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-size: 38px;
+      line-height: .92;
+      letter-spacing: .03em;
+    }
+    .contact-cta p {
+      margin: 0;
+      color: var(--text);
+      opacity: 0.9;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .form-panel { padding: 28px; }
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .field { display: grid; gap: 8px; }
+    .field label {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+      padding: 16px 18px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--soft); }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(0,229,160,0.36);
+      box-shadow: 0 0 0 4px rgba(0,229,160,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .field textarea { min-height: 160px; resize: vertical; }
+    .form-note {
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 4px 0 0;
+    }
+
+    footer {
+      padding: 34px 0 52px;
+      border-top: 1px solid var(--border);
+      background: rgba(17,17,24,0.5);
+    }
+    .footer-top,
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-nav a { color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-nav a:hover { color: var(--text); }
+    .footer-meta { color: var(--soft); font-size: 10px; }
+
+    [data-parallax] { will-change: transform; }
+
+    @keyframes riseIn {
+      from { transform: translateY(110%); opacity: .2; }
+      to { transform: translateY(0%); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0,0,0) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translate3d(0,-14px,0) rotateX(8deg) rotateY(-6deg); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @supports (animation-timeline: view()) {
+      .scroll-in {
+        animation: softReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 35%;
+      }
+      @keyframes softReveal {
+        from { opacity: .55; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .marquee-track { animation: none; }
+      .kinetic-word { animation: none; }
+      .hero-title .line,
+      .hero-lead,
+      .hero-actions { animation: none; }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .services-head,
+      .process-head,
+      .about-head,
+      .contact-head,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-side { min-height: auto; }
+      .hero-card { margin-left: 0; }
+      .service.large { grid-column: span 12; }
+      .service.small { grid-column: span 6; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .process-timeline { grid-template-columns: 1fr; gap: 32px; }
+      .process-timeline::before { display: none; }
+      .step p { max-width: none; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: inline-flex; }
+      .section { padding: 82px 0; }
+      .hero { padding: 26px 0 62px; }
+      .hero-title {
+        font-size: clamp(64px, 22vw, 112px);
+        line-height: .86;
+      }
+      .hero-title .line { white-space: normal; }
+      .hero-lead,
+      .section-copy,
+      .about-panel p,
+      .contact-panel p { font-size: 15px; }
+      .hero-card-grid,
+      .stats-grid,
+      .services-grid { grid-template-columns: 1fr; }
+      .service.large,
+      .service.small { grid-column: span 1; min-height: auto; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--border); padding: 34px 18px; }
+      .stat:last-child { border-bottom: 0; }
+      .footer-top, .footer-bottom { align-items: flex-start; }
+      .footer-nav { flex-direction: column; gap: 12px; }
+      .kinetic-stack { opacity: .7; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="site">
+    <nav class="nav" id="nav">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand" aria-label="Nordic Webbpartner">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="14" fill="#111118" stroke="rgba(255,255,255,0.08)"/>
+            <path d="M11 34V13L23 30V13" stroke="#f0ede6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 18L37 13V34" stroke="#00e5a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36.5" cy="34.5" r="2.5" fill="#00e5a0"/>
+          </svg>
+          <span class="brand-text">Nordic <span>Webbpartner</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#tjanster">Tjänster</a></li>
+          <li><a href="#om-oss">Om oss</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="#kontakt" class="nav-cta">Starta ett projekt →</a>
+
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-panel" aria-label="Öppna meny">
+          <span class="hamburger-lines"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <div class="mobile-panel container" id="mobile-panel">
+        <a class="mobile-link" href="#tjanster">Tjänster</a>
+        <a class="mobile-link" href="#om-oss">Om oss</a>
+        <a class="mobile-link" href="#kontakt">Kontakt</a>
+        <a class="mobile-link" href="#kontakt">Starta ett projekt →</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow" data-content="hero.eyebrow">Dark editorial / svensk webbstudio</span>
+            <h1 class="hero-title">
+              <span class="line" data-content="hero.line1">Vi bygger</span>
+              <span class="line" data-content="hero.line2">hemsidor som</span>
+              <span class="line"><em data-content="hero.line3">konverterar.</em></span>
+            </h1>
+            <p class="hero-lead" data-content="hero.lead">För lokala svenska företag som vill se lika professionella ut online som de faktiskt är i verkligheten. Snabbt, skarpt och enkelt att redigera efteråt.</p>
+            <div class="hero-actions">
+              <a class="button" href="#kontakt" data-content="hero.primaryCta">Starta ett projekt →</a>
+              <a class="ghost-button" href="#processen" data-content="hero.secondaryCta">Se hur det funkar →</a>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div class="kinetic-stack" aria-hidden="true">
+              <div class="kinetic-word" data-parallax="18">SERIÖST</div>
+              <div class="kinetic-word" data-parallax="28">SNABBT</div>
+              <div class="kinetic-word" data-parallax="14">TYDLIGT</div>
+            </div>
+            <div class="hero-card scroll-in">
+              <div class="meta" data-content="hero.cardMeta">Vad du får</div>
+              <h2 data-content="hero.cardTitle">En hemsida som känns modern från första sekunden — och är lätt att hålla levande efter lansering.</h2>
+              <div class="hero-card-grid">
+                <div class="mini">
+                  <strong>72h</strong>
+                  <span>Snabb leverans när riktningen är tydlig.</span>
+                </div>
+                <div class="mini">
+                  <strong>CMS</strong>
+                  <span>Redigera text och innehåll utan friktion.</span>
+                </div>
+                <div class="mini">
+                  <strong>SEO</strong>
+                  <span>Grundoptimerad för synlighet från start.</span>
+                </div>
+                <div class="mini">
+                  <strong>Mobil</strong>
+                  <span>Byggd först för skärmen kunderna faktiskt använder.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Branscher vi jobbar med">
+        <div class="marquee-track">
+          <span>Restauranger</span><span>Frisörer</span><span>Hantverkare</span><span>Butiker</span><span>Tandläkare</span><span>Gym</span><span>Skönhetssalonger</span><span>Bilverkstäder</span>
+          <span>Restauranger</span><span>Frisörer</span><span>Hantverkare</span><span>Butiker</span><span>Tandläkare</span><span>Gym</span><span>Skönhetssalonger</span><span>Bilverkstäder</span>
+        </div>
+      </section>
+
+      <section class="section" id="tjanster">
+        <div class="container">
+          <div class="services-head scroll-in">
+            <div>
+              <span class="eyebrow" data-content="services.eyebrow">Tjänster</span>
+              <h2 class="section-title">Byggt för <em data-content="services.titleEm">förtroende</em><span data-content="services.titleRest">, tydlighet och fler affärer.</span></h2>
+            </div>
+            <p class="section-copy" data-content="services.copy">Vi gör inte generiska mallar. Varje sida formas för att få ditt erbjudande att kännas skarpt, etablerat och lätt att välja.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service large scroll-in">
+              <span class="service-index">01</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M7 3v6M17 3v6M5 18l4-4 3 3 6-6 1 1"/></svg>
+              </div>
+              <h3>Webbdesign</h3>
+              <p>Skapad från grunden för att kännas genomtänkt, seriös och självklar för rätt kund. Inget stock-byråstuk. Ingen startup-mall.</p>
+            </article>
+
+            <article class="service small scroll-in">
+              <span class="service-index">02</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>
+              </div>
+              <h3>CMS</h3>
+              <p>Du ska kunna uppdatera text, rubriker och innehåll själv när verksamheten utvecklas.</p>
+            </article>
+
+            <article class="service small scroll-in">
+              <span class="service-index">03</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M7 4h10M9 20h6M8 4v16m8-16v16M5 8h14M5 16h14"/></svg>
+              </div>
+              <h3>Mobilanpassad</h3>
+              <p>Designad mobile-first så att sidan känns premium även på 375px, inte bara på stor skärm.</p>
+            </article>
+
+            <article class="service small scroll-in">
+              <span class="service-index">04</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M10 14 21 3M21 3h-7M21 3v7M3 11a8 8 0 1 0 8-8"/></svg>
+              </div>
+              <h3>SEO</h3>
+              <p>Rätt struktur, metadata och teknisk grund så att du har bättre chans att bli hittad lokalt.</p>
+            </article>
+
+            <article class="service small scroll-in">
+              <span class="service-index">05</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 6v6l4 2M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20Z"/></svg>
+              </div>
+              <h3>Snabb leverans</h3>
+              <p>När innehåll och riktning är tydliga kan vi gå från brief till live utan onödig väntan.</p>
+            </article>
+
+            <article class="service large scroll-in">
+              <span class="service-index">06</span>
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 20 20 4M8 4h12v12M4 8v12h12"/></svg>
+              </div>
+              <h3>Skräddarsydd design</h3>
+              <p>För företag som vill se etablerade ut, inte som om de laddat ner samma lösning som alla andra. Vi bygger runt din verksamhet, ditt erbjudande och dina kunder.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-wrap" aria-label="Nyckeltal">
+        <div class="container stats-grid">
+          <div class="stat scroll-in">
+            <span class="stat-value">72h</span>
+            <span class="stat-label">Snabb leverans när briefen sitter</span>
+          </div>
+          <div class="stat scroll-in">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Steg från uppstart till lansering</span>
+          </div>
+          <div class="stat scroll-in">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Mobilfokus i varje layout</span>
+          </div>
+          <div class="stat scroll-in">
+            <span class="stat-value">1</span>
+            <span class="stat-label">Tydlig riktning för varje företag</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="processen">
+        <div class="container">
+          <div class="process-head scroll-in">
+            <div>
+              <span class="eyebrow" data-content="process.eyebrow">Processen</span>
+              <h2 class="section-title"><span data-content="process.titlePrefix">Rakt, snabbt och </span><em data-content="process.titleEm">utan fluff</em><span data-content="process.titleSuffix">.</span></h2>
+            </div>
+            <p class="section-copy" data-content="process.copy">Vi håller processen enkel så att du vet exakt vad som händer, när sidan är klar och vad som behövs från dig.</p>
+          </div>
+
+          <div class="process-timeline">
+            <article class="step scroll-in">
+              <div class="step-orb">01</div>
+              <span class="step-day">Dag 1</span>
+              <h3>Brief &amp; research</h3>
+              <p>Vi sätter riktning, går igenom mål, innehåll och vad som måste kännas tydligt från första intrycket.</p>
+            </article>
+            <article class="step scroll-in">
+              <div class="step-orb">02</div>
+              <span class="step-day">Dag 2–3</span>
+              <h3>Design &amp; bygg</h3>
+              <p>Vi skapar sidan, finslipar hierarki, responsivitet och detaljer — så att det ser premium ut på riktigt.</p>
+            </article>
+            <article class="step scroll-in">
+              <div class="step-orb">03</div>
+              <span class="step-day">Dag 4</span>
+              <h3>Lansering &amp; inlärning</h3>
+              <p>När allt sitter går sidan live och du får en tydlig väg in i hur du uppdaterar innehållet framåt.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="om-oss">
+        <div class="container">
+          <div class="about-head scroll-in">
+            <div>
+              <span class="eyebrow" data-content="about.eyebrow">Om oss</span>
+              <h2 class="section-title"><span data-content="about.titlePrefix">En ung svensk webbyrå med </span><em data-content="about.titleEm">hungrig precision</em><span data-content="about.titleSuffix">.</span></h2>
+            </div>
+            <p class="section-copy" data-content="about.copy">Vi fokuserar på lokala SME-företag som behöver en starkare digital närvaro — utan att fastna i byråprocesser som är större än själva problemet.</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-panel scroll-in">
+              <p><strong data-content="about.bodyBrand">Nordic Webbpartner</strong><span data-content="about.bodyText"> bygger hemsidor för restauranger, hantverkare, frisörer, butiker och andra svenska företag som vill bli valda snabbare online. Vi jobbar med tydlighet, modern känsla och snabb leverans — men utan att kompromissa med kvaliteten i uttrycket. Målet är enkelt: när någon landar på din sida ska den kännas genomtänkt, trygg och professionell direkt.</span></p>
+              <div class="tags">
+                <span class="tag">Svenska SME</span>
+                <span class="tag">Snabbt men genomtänkt</span>
+                <span class="tag">Studio dark</span>
+                <span class="tag">Redigerbart efteråt</span>
+              </div>
+            </div>
+
+            <div class="about-stack scroll-in">
+              <div class="about-card">
+                <h4>Snabba leveranser</h4>
+                <p>När verksamheten behöver synas nu, inte om tre månader.</p>
+              </div>
+              <div class="about-card">
+                <h4>Lokalt fokus</h4>
+                <p>Vi bygger för företag som konkurrerar i verkliga svenska marknader, inte i pitch decks.</p>
+              </div>
+              <div class="about-card">
+                <h4>Tydlig struktur</h4>
+                <p>Rätt ordning, rätt tyngd, rätt känsla — så att besökaren förstår och går vidare.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section ctsec" id="kontakt">
+        <div class="container">
+          <div class="contact-head scroll-in">
+            <div>
+              <span class="eyebrow" data-content="contact.eyebrow">Kontakt</span>
+              <h2 class="section-title"><span data-content="contact.titlePrefix">Redo att ge ditt företag en </span><em data-content="contact.titleEm">starkare närvaro</em><span data-content="contact.titleSuffix">?</span></h2>
+            </div>
+            <p class="section-copy" data-content="contact.copy">Berätta kort om din verksamhet och vad du vill uppnå. Vi återkommer med en riktning som känns tydlig från start. För pris: kontakta oss för offert.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-panel scroll-in">
+              <p data-content="contact.directText">Vill du hellre ta det direkt? Ring eller maila. Vi gillar raka beslut, tydliga briefar och företag som vill se skarpa ut online.</p>
+              <div class="contact-links">
+                <a class="contact-link" href="tel:+46700000000">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.72 19.72 0 0 1-8.59-3.07 19.28 19.28 0 0 1-6-6A19.72 19.72 0 0 1 2.16 4.18 2 2 0 0 1 4.15 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.24a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"/></svg>
+                  <span data-content="contact.phoneLabel">Ring oss</span> — <span data-content="contact.phone">+46 70 000 00 00</span>
+                </a>
+                <a class="contact-link" href="mailto:hej@nordicwebbpartner.se">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                  <span data-content="contact.emailLabel">Maila oss</span> — <span data-content="contact.email">hej@nordicwebbpartner.se</span>
+                </a>
+              </div>
+              <div class="contact-cta">
+                <h3 data-content="contact.offerTitle">Kontakta oss för offert.</h3>
+                <p data-content="contact.offerText">Vi återkommer med en tydlig rekommendation, tidsram och nästa steg.</p>
+              </div>
+            </div>
+
+            <div class="form-panel scroll-in">
+              <form action="#" class="form-grid">
+                <div class="field">
+                  <label for="name">Namn</label>
+                  <input id="name" name="name" type="text" placeholder="Ditt namn" />
+                </div>
+                <div class="field">
+                  <label for="email">E-post</label>
+                  <input id="email" name="email" type="email" placeholder="din@email.se" />
+                </div>
+                <div class="field">
+                  <label for="project">Berätta om ditt projekt</label>
+                  <textarea id="project" name="project" placeholder="Vad gör ni idag, vad behöver ni hjälp med och hur snabbt vill ni komma live?"></textarea>
+                </div>
+                <button class="button" type="submit">Skicka förfrågan →</button>
+                <p class="form-note">Formuläret är en designprototyp och skickar inget i denna version.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <a href="#hero" class="brand" aria-label="Nordic Webbpartner footer">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="46" height="46" rx="14" fill="#111118" stroke="rgba(255,255,255,0.08)"/>
+              <path d="M11 34V13L23 30V13" stroke="#f0ede6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 18L37 13V34" stroke="#00e5a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="36.5" cy="34.5" r="2.5" fill="#00e5a0"/>
+            </svg>
+            <span class="brand-text">Nordic <span>Webbpartner</span></span>
+          </a>
+          <ul class="footer-nav">
+            <li><a href="#tjanster">Tjänster</a></li>
+            <li><a href="#om-oss">Om oss</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-meta" data-content="footer.copyright">© 2025 Nordic Webbpartner. Alla rättigheter förbehållna.</div>
+          <div class="footer-meta" data-content="footer.tagline">Studio-dark / editorial tech / mobile-first</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('hamburger');
+    const mobilePanel = document.getElementById('mobile-panel');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    const setNav = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 16);
+    };
+    setNav();
+    window.addEventListener('scroll', setNav, { passive: true });
+
+    burger.addEventListener('click', () => {
+      const open = mobilePanel.classList.toggle('open');
+      burger.classList.toggle('active', open);
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      mobilePanel.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    if (window.matchMedia('(pointer:fine)').matches) {
+      const dot = document.querySelector('.cursor-dot');
+      const ring = document.querySelector('.cursor-ring');
+      const glow = document.querySelector('.cursor-glow');
+      let x = window.innerWidth / 2, y = window.innerHeight / 2;
+      let rx = x, ry = y, gx = x, gy = y;
+
+      window.addEventListener('mousemove', (e) => {
+        x = e.clientX;
+        y = e.clientY;
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+      }, { passive: true });
+
+      const loop = () => {
+        rx += (x - rx) * 0.18;
+        ry += (y - ry) * 0.18;
+        gx += (x - gx) * 0.08;
+        gy += (y - gy) * 0.08;
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
+        requestAnimationFrame(loop);
+      };
+      loop();
+
+      const hoverables = document.querySelectorAll('a, button, input, textarea, .service');
+      hoverables.forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+
+
+    const getContentValue = (obj, path) => path.split('.').reduce((acc, key) => acc && acc[key] !== undefined ? acc[key] : undefined, obj);
+
+    fetch('./content.json')
+      .then(res => res.ok ? res.json() : Promise.reject(new Error(`content.json ${res.status}`)))
+      .then(content => {
+        document.querySelectorAll('[data-content]').forEach(el => {
+          const value = getContentValue(content, el.dataset.content);
+          if (typeof value === 'string') el.textContent = value;
+        });
+        document.querySelectorAll('[data-content-attr]').forEach(el => {
+          const [path, attr] = el.dataset.contentAttr.split(':');
+          const value = getContentValue(content, path);
+          if (typeof value === 'string') el.setAttribute(attr, value);
+        });
+        const phoneLink = document.querySelector('a[href^="tel:"]');
+        const emailLink = document.querySelector('a[href^="mailto:"]');
+        const phone = getContentValue(content, 'contact.phone');
+        const email = getContentValue(content, 'contact.email');
+        if (phoneLink && typeof phone === 'string') phoneLink.href = 'tel:' + phone.replace(/[^+\d]/g, '');
+        if (emailLink && typeof email === 'string') emailLink.href = 'mailto:' + email;
+      })
+      .catch(() => {});
+
+    const parallaxItems = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('mousemove', (e) => {
+      const px = (e.clientX / window.innerWidth - 0.5);
+      const py = (e.clientY / window.innerHeight - 0.5);
+      parallaxItems.forEach(item => {
+        const depth = Number(item.dataset.parallax || 12);
+        item.style.transform = `translate(${px * depth}px, ${py * depth}px)`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

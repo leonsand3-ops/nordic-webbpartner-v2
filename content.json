@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Nordic Webbpartner — Hemsidor som konverterar",
+    "description": "Nordic Webbpartner bygger hemsidor för svenska SME-företag. Snabbt, professionellt och enkelt att redigera efteråt."
+  },
+  "hero": {
+    "eyebrow": "Dark editorial / svensk webbstudio",
+    "line1": "Vi bygger",
+    "line2": "hemsidor som",
+    "line3": "konverterar.",
+    "lead": "För lokala svenska företag som vill se lika professionella ut online som de faktiskt är i verkligheten. Snabbt, skarpt och enkelt att redigera efteråt.",
+    "primaryCta": "Starta ett projekt →",
+    "secondaryCta": "Se hur det funkar →",
+    "cardMeta": "Vad du får",
+    "cardTitle": "En hemsida som känns modern från första sekunden — och är lätt att hålla levande efter lansering."
+  },
+  "services": {
+    "eyebrow": "Tjänster",
+    "titleEm": "förtroende",
+    "titleRest": ", tydlighet och fler affärer.",
+    "copy": "Vi gör inte generiska mallar. Varje sida formas för att få ditt erbjudande att kännas skarpt, etablerat och lätt att välja."
+  },
+  "process": {
+    "eyebrow": "Processen",
+    "titlePrefix": "Rakt, snabbt och ",
+    "titleEm": "utan fluff",
+    "titleSuffix": ".",
+    "copy": "Vi håller processen enkel så att du vet exakt vad som händer, när sidan är klar och vad som behövs från dig."
+  },
+  "about": {
+    "eyebrow": "Om oss",
+    "titlePrefix": "En ung svensk webbyrå med ",
+    "titleEm": "hungrig precision",
+    "titleSuffix": ".",
+    "copy": "Vi fokuserar på lokala SME-företag som behöver en starkare digital närvaro — utan att fastna i byråprocesser som är större än själva problemet.",
+    "bodyBrand": "Nordic Webbpartner",
+    "bodyText": " bygger hemsidor för restauranger, hantverkare, frisörer, butiker och andra svenska företag som vill bli valda snabbare online. Vi jobbar med tydlighet, modern känsla och snabb leverans — men utan att kompromissa med kvaliteten i uttrycket. Målet är enkelt: när någon landar på din sida ska den kännas genomtänkt, trygg och professionell direkt."
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "titlePrefix": "Redo att ge ditt företag en ",
+    "titleEm": "starkare närvaro",
+    "titleSuffix": "?",
+    "copy": "Berätta kort om din verksamhet och vad du vill uppnå. Vi återkommer med en riktning som känns tydlig från start. För pris: kontakta oss för offert.",
+    "directText": "Vill du hellre ta det direkt? Ring eller maila. Vi gillar raka beslut, tydliga briefar och företag som vill se skarpa ut online.",
+    "phoneLabel": "Ring oss",
+    "phone": "+46 70 000 00 00",
+    "emailLabel": "Maila oss",
+    "email": "hej@nordicwebbpartner.se",
+    "offerTitle": "Kontakta oss för offert.",
+    "offerText": "Vi återkommer med en tydlig rekommendation, tidsram och nästa steg."
+  },
+  "footer": {
+    "copyright": "© 2025 Nordic Webbpartner. Alla rättigheter förbehållna.",
+    "tagline": "Studio-dark / editorial tech / mobile-first"
+  }
+}
