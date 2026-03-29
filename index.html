@@ -3,1380 +3,1509 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-content="meta.title">Nordic Webbpartner — Hemsidor som konverterar</title>
-  <meta name="description" content="Nordic Webbpartner bygger hemsidor för svenska SME-företag. Snabbt, professionellt och enkelt att redigera efteråt." data-content-attr="meta.description:content" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@300;400;600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>Nordic Webbpartner — Hemsidor som känns större än företaget bakom dem</title>
+  <meta name="description" content="Nordic Webbpartner bygger mörka, premium och mobilanpassade hemsidor för svenska företag som vill se lika professionella ut online som de är i verkligheten." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Contrast notes:
-       --text on --bg ≈ >14:1
-       --muted on --bg ≈ >5:1
-       --accent on --bg ≈ >8:1 */
     :root {
-      --bg: #07070e;
-      --surface: #111118;
-      --surface-2: #181824;
-      --surface-3: #202033;
-      --text: #f0ede6;
-      --muted: #8f90a3;
-      --soft: #56586e;
-      --accent: #00e5a0;
-      --accent-2: #4d7cfe;
-      --accent-dim: rgba(0, 229, 160, 0.12);
-      --accent-glow: rgba(0, 229, 160, 0.24);
-      --border: rgba(255,255,255,0.08);
-      --border-strong: rgba(255,255,255,0.16);
-      --shadow: 0 20px 80px rgba(0,0,0,0.45);
-      --radius: 18px;
-      --radius-sm: 10px;
-      --nav-h: 74px;
+      --bg: #07090d;
+      --bg-soft: #0d1219;
+      --panel: rgba(15, 20, 28, 0.8);
+      --panel-strong: rgba(10, 14, 20, 0.94);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #eef3f8;
+      --muted: #97a4b7;
+      --soft: #c9d2de;
+      --accent: #d8b36a;
+      --accent-soft: rgba(216, 179, 106, 0.16);
+      --blue: #67a7ff;
       --max: 1280px;
-      --display: "Bebas Neue", Impact, sans-serif;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --body: "Figtree", "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", "SFMono-Regular", monospace;
+      --radius: 28px;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      font-family: 'Instrument Sans', sans-serif;
       background:
-        radial-gradient(circle at 20% -10%, rgba(77,124,254,0.08), transparent 30%),
-        radial-gradient(circle at 85% 15%, rgba(0,229,160,0.08), transparent 30%),
-        var(--bg);
+        radial-gradient(circle at 20% 0%, rgba(103, 167, 255, 0.16), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(216, 179, 106, 0.18), transparent 28%),
+        linear-gradient(180deg, #05070a 0%, #090d12 34%, #06080c 100%);
       color: var(--text);
-      font-family: var(--body);
+      min-height: 100vh;
       overflow-x: hidden;
-      cursor: none;
     }
-    @media (pointer: coarse) { body { cursor: auto; } }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    img { display: none; }
-    ::selection { background: var(--accent); color: var(--bg); }
 
-    .noise,
-    .noise::before {
+    body::before,
+    body::after {
+      content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
-    }
-    .noise::before {
-      content: "";
-      opacity: 0.08;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
+      z-index: -1;
     }
 
-    .cursor-glow,
-    .cursor-dot,
-    .cursor-ring {
+    body::before {
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+      opacity: 0.55;
+    }
+
+    body::after {
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,0.02) 0px,
+          rgba(255,255,255,0.02) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+      opacity: 0.11;
+      mix-blend-mode: soft-light;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .page-glow,
+    .page-glow::before,
+    .page-glow::after {
       position: fixed;
       pointer-events: none;
-      z-index: 10000;
-      transform: translate(-50%, -50%);
+      z-index: -1;
+      filter: blur(70px);
+      border-radius: 999px;
     }
-    .cursor-glow {
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, rgba(0,229,160,0.03) 30%, transparent 70%);
-      mix-blend-mode: screen;
-    }
-    .cursor-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .cursor-ring {
-      width: 34px;
-      height: 34px;
-      border: 1px solid rgba(0,229,160,0.45);
-      border-radius: 50%;
-      transition: width .2s ease, height .2s ease, border-color .2s ease;
-    }
-    body.cursor-hover .cursor-ring { width: 50px; height: 50px; border-color: var(--accent); }
-    @media (pointer: coarse) { .cursor-glow, .cursor-dot, .cursor-ring { display:none; } }
 
-    .site {
-      position: relative;
-      z-index: 1;
+    .page-glow {
+      width: 18rem;
+      height: 18rem;
+      top: 8rem;
+      right: -4rem;
+      background: rgba(103, 167, 255, 0.12);
+    }
+
+    .page-glow::before,
+    .page-glow::after {
+      content: "";
+    }
+
+    .page-glow::before {
+      width: 22rem;
+      height: 22rem;
+      left: -70vw;
+      top: 45vh;
+      background: rgba(216, 179, 106, 0.11);
+    }
+
+    .page-glow::after {
+      width: 16rem;
+      height: 16rem;
+      left: -20vw;
+      top: 78vh;
+      background: rgba(111, 255, 206, 0.06);
     }
 
     .container {
-      width: min(calc(100% - 40px), var(--max));
+      width: min(calc(100% - 2rem), var(--max));
       margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 8, 12, 0.5);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .site-header.scrolled {
+      background: rgba(6, 8, 12, 0.82);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+
+    .header-row {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)),
+        radial-gradient(circle at 30% 20%, rgba(216,179,106,0.45), transparent 48%),
+        #0a0e14;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 12px 30px rgba(0,0,0,0.28);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: 'Prata', serif;
+      font-size: 1.05rem;
+      color: #fff9ed;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: auto 7px 7px auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--accent), #fff0c8);
+      box-shadow: 0 0 18px rgba(216, 179, 106, 0.55);
+    }
+
+    .brand-copy span {
+      display: block;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 0.3rem;
+    }
+
+    .brand-copy strong {
+      font-family: 'Prata', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      font-size: 1.1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.96rem;
+      color: var(--muted);
+      position: relative;
+      padding: 0.35rem 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.15rem;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 220ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--text); }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 99px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .btn,
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      min-height: 54px;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+      white-space: nowrap;
+    }
+
+    .btn {
+      color: #0a0d12;
+      background: linear-gradient(135deg, #fff0ca 0%, var(--accent) 45%, #b88b43 100%);
+      box-shadow: 0 16px 35px rgba(216, 179, 106, 0.24), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .btn:hover,
+    .ghost-btn:hover,
+    .btn:focus-visible,
+    .ghost-btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      padding: 3.4rem 0 2rem;
+    }
+
+    .hero-shell {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 34px;
+      padding: clamp(1.25rem, 2vw, 1.75rem);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        rgba(5,7,10,0.62);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 26%, rgba(216,179,106,0.12), transparent 24%),
+        radial-gradient(circle at 82% 16%, rgba(103,167,255,0.18), transparent 24%),
+        linear-gradient(130deg, transparent 0%, rgba(255,255,255,0.03) 40%, transparent 68%);
+      z-index: -1;
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 33px;
+      border: 1px solid rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: stretch;
+      min-height: calc(100vh - 10rem);
+    }
+
+    .hero-copy {
+      padding: clamp(1rem, 2vw, 1.3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.4rem;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      gap: 0.7rem;
+      width: fit-content;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 0.65rem 1rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      color: var(--accent);
+      letter-spacing: 0.18em;
+      color: var(--soft);
     }
+
     .eyebrow::before {
       content: "";
-      width: 28px;
-      height: 1px;
-      background: currentColor;
-      display: block;
-    }
-
-    .section {
-      padding: 110px 0;
-      position: relative;
-    }
-    .section-title {
-      margin: 18px 0 14px;
-      font-family: var(--display);
-      font-size: clamp(52px, 8vw, 110px);
-      line-height: 0.92;
-      letter-spacing: 0.01em;
-    }
-    .section-title em {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--accent);
-      text-transform: none;
-    }
-    .section-copy {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      height: var(--nav-h);
-      transition: background .35s ease, backdrop-filter .35s ease, border-color .35s ease;
-      border-bottom: 1px solid transparent;
-    }
-    .nav.scrolled {
-      background: rgba(7,7,14,0.82);
-      backdrop-filter: blur(18px);
-      border-bottom-color: var(--border);
-    }
-    .nav-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
-    .brand-text {
-      font-family: var(--mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-      white-space: nowrap;
-    }
-    .brand-text span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-links a,
-    .nav-cta,
-    .mobile-link,
-    .tag,
-    .meta,
-    .stat-label,
-    .service-index,
-    .step-day,
-    .footer-meta,
-    .contact-link,
-    .button,
-    .ghost-button {
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-    }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 11px;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta,
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 22px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), #6affca);
-      color: #03110c;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset, 0 0 42px rgba(0,229,160,0.12);
-      transition: transform .2s ease, box-shadow .2s ease;
+      background: linear-gradient(135deg, var(--accent), #fff0ca);
+      box-shadow: 0 0 18px rgba(216, 179, 106, 0.55);
     }
-    .nav-cta:hover,
-    .button:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.1) inset, 0 14px 46px rgba(0,229,160,0.18); }
-    .ghost-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      transition: color .2s ease, transform .2s ease;
-    }
-    .ghost-button:hover { color: var(--text); transform: translateX(2px); }
 
-    .hamburger {
-      display: none;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      align-items: center;
-      justify-content: center;
-      padding: 0;
+    h1,
+    h2,
+    .display {
+      font-family: 'Prata', serif;
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0;
     }
-    .hamburger-lines {
-      width: 18px;
-      height: 12px;
-      position: relative;
-    }
-    .hamburger-lines span {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 1.5px;
-      background: var(--text);
-      transition: transform .25s ease, opacity .25s ease, top .25s ease;
-    }
-    .hamburger-lines span:nth-child(1) { top: 0; }
-    .hamburger-lines span:nth-child(2) { top: 5px; }
-    .hamburger-lines span:nth-child(3) { top: 10px; }
-    .hamburger.active .hamburger-lines span:nth-child(1) { top: 5px; transform: rotate(45deg); }
-    .hamburger.active .hamburger-lines span:nth-child(2) { opacity: 0; }
-    .hamburger.active .hamburger-lines span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
 
-    .mobile-panel {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 20px;
-      right: 20px;
-      background: rgba(17,17,24,0.96);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: var(--shadow);
+    h1 {
+      font-size: clamp(3.55rem, 9vw, 7.8rem);
+      max-width: 10ch;
+      text-wrap: balance;
     }
-    .mobile-panel.open { display: block; }
-    .mobile-link {
+
+    .hero-copy h1 span {
       display: block;
-      padding: 14px 14px;
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 12px;
+      color: rgba(255,255,255,0.56);
     }
-    .mobile-link:hover { background: rgba(255,255,255,0.03); color: var(--text); }
 
-    .hero {
-      min-height: calc(100vh - var(--nav-h));
-      display: grid;
-      align-items: center;
-      padding: 38px 0 90px;
+    .hero-copy h1 em {
+      font-style: normal;
+      color: #fff6e0;
+      text-shadow: 0 0 24px rgba(216,179,106,0.12);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-      gap: 36px;
-      align-items: end;
-    }
-    .hero-copy { max-width: 860px; }
-    .hero-title {
-      margin: 18px 0 18px;
-      font-family: var(--display);
-      font-size: clamp(86px, 16vw, 210px);
-      line-height: 0.84;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-    }
-    .hero-title em {
-      display: inline-block;
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent);
-      text-transform: none;
-      transform: translateY(-4px);
-    }
-    .hero-title .line {
-      display: block;
-      white-space: nowrap;
-      animation: riseIn .8s cubic-bezier(.22,1,.36,1) both;
-    }
-    .hero-title .line:nth-child(2) { animation-delay: .08s; }
-    .hero-title .line:nth-child(3) { animation-delay: .16s; }
+
     .hero-lead {
-      max-width: 560px;
-      margin: 0 0 34px;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.8;
-      animation: fadeIn .8s .2s both;
+      max-width: 38rem;
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      line-height: 1.85;
+      color: var(--soft);
+      margin: 0;
     }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 22px;
-      animation: fadeIn .8s .32s both;
+      gap: 0.85rem;
+      padding-top: 0.4rem;
     }
-    .hero-side {
-      position: relative;
-      min-height: 420px;
+
+    .hero-meta {
       display: grid;
-      align-items: end;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
     }
-    .kinetic-stack {
+
+    .hero-stat {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Prata', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff7e7;
+      margin-bottom: 0.35rem;
+      font-weight: 400;
+    }
+
+    .hero-stat span {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+      max-width: 14ch;
+    }
+
+    .hero-scene {
+      min-height: 100%;
+      display: grid;
+      align-items: center;
+      padding: clamp(0.4rem, 2vw, 1rem);
+    }
+
+    .scene-card {
+      position: relative;
+      min-height: 100%;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+        rgba(7,10,14,0.85);
+      padding: clamp(1rem, 2vw, 1.25rem);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .beam {
+      position: absolute;
+      inset: -20% auto auto 52%;
+      width: 58%;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(103,167,255,0.38), rgba(103,167,255,0.02));
+      opacity: 0.42;
+      transform: rotate(21deg);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .scene-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .scene-tag {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .scene-chip {
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .showcase {
+      margin-top: 1.35rem;
+      border-radius: 24px;
+      padding: 1rem;
+      background: radial-gradient(circle at 70% 20%, rgba(103,167,255,0.22), transparent 24%), #0b1016;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase::before {
+      content: "";
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
-      perspective: 1000px;
-      pointer-events: none;
+      background: linear-gradient(130deg, transparent 0 42%, rgba(255,255,255,0.06) 48%, transparent 58%);
+      opacity: 0.6;
+      transform: translateX(-35%);
+      animation: drift 7s linear infinite;
     }
-    .kinetic-word {
-      position: absolute;
-      font-family: var(--display);
-      font-size: clamp(68px, 10vw, 144px);
-      line-height: .85;
-      color: rgba(240,237,230,0.06);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      animation: drift 12s ease-in-out infinite;
-    }
-    .kinetic-word:nth-child(1) { top: 5%; left: 8%; animation-delay: 0s; }
-    .kinetic-word:nth-child(2) { top: 28%; right: 0%; color: rgba(0,229,160,0.14); animation-delay: -4s; }
-    .kinetic-word:nth-child(3) { bottom: 10%; left: 16%; animation-delay: -8s; }
 
-    .hero-card {
-      margin-left: auto;
-      width: min(100%, 410px);
-      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+    @keyframes drift {
+      from { transform: translateX(-40%); }
+      to { transform: translateX(35%); }
+    }
+
+    .showcase-window {
       position: relative;
+      min-height: 26rem;
+      border-radius: 20px;
       overflow: hidden;
-    }
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: -40% auto auto -10%;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(0,229,160,0.15), transparent 65%);
-      filter: blur(12px);
-    }
-    .hero-card .meta {
-      color: var(--accent);
-      font-size: 10px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-card h2 {
-      margin: 18px 0 16px;
-      font-size: 22px;
-      line-height: 1.4;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-card-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-    }
-    .mini {
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.05);
-    }
-    .mini strong {
-      display: block;
-      font-family: var(--display);
-      font-size: 32px;
-      line-height: 1;
-      letter-spacing: .04em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .mini span { color: var(--muted); font-size: 13px; line-height: 1.55; }
-
-    .marquee {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(17,17,24,0.82);
-      overflow: hidden;
-      position: relative;
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 24s linear infinite;
-      will-change: transform;
-    }
-    .marquee span {
-      display: inline-flex;
-      align-items: center;
-      gap: 22px;
-      padding: 18px 20px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .marquee span::after {
-      content: "•";
-      color: var(--soft);
-      font-size: 14px;
-    }
-
-    .services-head,
-    .process-head,
-    .about-head,
-    .contact-head {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 30px;
-      align-items: end;
-    }
-
-    .services-grid {
-      margin-top: 52px;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-    .service {
-      position: relative;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,255,255,0.09);
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
-        var(--surface);
-      border-radius: var(--radius);
-      padding: 24px;
-      overflow: hidden;
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-    }
-    .service:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0,229,160,0.28);
-      box-shadow: 0 18px 54px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,229,160,0.08) inset;
-    }
-    .service::before {
-      content: "";
-      position: absolute;
-      inset: auto -30% -40% auto;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(0,229,160,0.14), transparent 70%);
-      opacity: 0;
-      transition: opacity .25s ease;
-    }
-    .service:hover::before { opacity: 1; }
-    .service.large { grid-column: span 6; min-height: 260px; }
-    .service.small { grid-column: span 3; min-height: 220px; }
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-dim);
-      margin-bottom: 52px;
-    }
-    .service-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .service-index {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 10px;
-      color: var(--soft);
-    }
-    .service h3 {
-      margin: 0 0 10px;
-      font-family: var(--display);
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: .9;
-      letter-spacing: .03em;
-    }
-    .service p {
-      margin: 0;
-      max-width: 42ch;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
+        radial-gradient(circle at 20% 18%, rgba(216,179,106,0.18), transparent 20%),
+        linear-gradient(180deg, #0e151e 0%, #090d13 100%);
     }
 
-    .stats-wrap {
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .stat {
-      padding: 58px 22px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .stat:last-child { border-right: 0; }
-    .stat-value {
-      display: block;
-      font-family: var(--display);
-      font-size: clamp(58px, 8vw, 96px);
-      line-height: .86;
-      color: var(--accent);
-      letter-spacing: .04em;
-      margin-bottom: 10px;
-    }
-    .stat-label {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    .process-timeline {
-      margin-top: 56px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      position: relative;
-    }
-    .process-timeline::before {
-      content: "";
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 32px;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(0,229,160,0.28), rgba(255,255,255,0.08), rgba(0,229,160,0.28));
-      z-index: 0;
-    }
-    .step {
-      position: relative;
-      z-index: 1;
-      padding: 0 10px;
-    }
-    .step-orb {
-      width: 64px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 1px solid rgba(0,229,160,0.24);
-      background: var(--surface);
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 13px;
-      margin-bottom: 24px;
-      box-shadow: 0 0 0 10px rgba(7,7,14,1);
-    }
-    .step-day {
-      display: block;
-      color: var(--accent);
-      font-size: 10px;
-      margin-bottom: 10px;
-    }
-    .step h3 {
-      margin: 0 0 10px;
-      font-family: var(--display);
-      font-size: 34px;
-      line-height: .95;
-      letter-spacing: .03em;
-    }
-    .step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.75;
-      max-width: 30ch;
-    }
-
-    .about-grid {
-      margin-top: 46px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .about-panel,
-    .about-stack {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
-      overflow: hidden;
-    }
-    .about-panel {
-      padding: 34px;
-      position: relative;
-    }
-    .about-panel::after {
-      content: "STUDIO";
-      position: absolute;
-      right: 24px;
-      bottom: 8px;
-      font-family: var(--display);
-      font-size: clamp(68px, 11vw, 160px);
-      line-height: .8;
-      letter-spacing: .08em;
-      color: rgba(255,255,255,0.03);
-      pointer-events: none;
-    }
-    .about-panel p {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.85;
-      max-width: 60ch;
-    }
-    .about-panel strong { color: var(--text); }
-    .about-stack {
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-      align-content: start;
-      background: linear-gradient(180deg, rgba(0,229,160,0.04), rgba(255,255,255,0.01));
-    }
-    .about-card {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.04);
-    }
-    .about-card h4 {
-      margin: 0 0 8px;
-      font-family: var(--display);
-      font-size: 28px;
-      line-height: 1;
-      letter-spacing: .04em;
-    }
-    .about-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-    }
-    .tags {
-      margin-top: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .tag {
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .contact-grid {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: .92fr 1.08fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .contact-panel,
-    .form-panel {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.012));
-      overflow: hidden;
-    }
-    .contact-panel { padding: 28px; }
-    .contact-panel p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
-    }
-    .contact-links {
-      margin-top: 26px;
-      display: grid;
-      gap: 12px;
-    }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.05);
-      background: rgba(255,255,255,0.02);
-      color: var(--muted);
-      font-size: 11px;
-      transition: border-color .2s ease, color .2s ease, transform .2s ease;
-    }
-    .contact-link:hover { border-color: rgba(0,229,160,0.24); color: var(--text); transform: translateX(3px); }
-    .contact-link svg {
-      width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-      flex: 0 0 auto;
-    }
-    .contact-cta {
-      margin-top: 30px;
-      padding: 22px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(0,229,160,0.13), rgba(77,124,254,0.1));
-      border: 1px solid rgba(0,229,160,0.15);
-    }
-    .contact-cta h3 {
-      margin: 0 0 10px;
-      font-family: var(--display);
-      font-size: 38px;
-      line-height: .92;
-      letter-spacing: .03em;
-    }
-    .contact-cta p {
-      margin: 0;
-      color: var(--text);
-      opacity: 0.9;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .form-panel { padding: 28px; }
-    .form-grid {
-      display: grid;
-      gap: 16px;
-    }
-    .field { display: grid; gap: 8px; }
-    .field label {
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    .field input,
-    .field textarea {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255,255,255,0.02);
-      color: var(--text);
-      padding: 16px 18px;
-      outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .field input::placeholder,
-    .field textarea::placeholder { color: var(--soft); }
-    .field input:focus,
-    .field textarea:focus {
-      border-color: rgba(0,229,160,0.36);
-      box-shadow: 0 0 0 4px rgba(0,229,160,0.08);
-      background: rgba(255,255,255,0.03);
-    }
-    .field textarea { min-height: 160px; resize: vertical; }
-    .form-note {
-      color: var(--soft);
-      font-size: 13px;
-      line-height: 1.7;
-      margin: 4px 0 0;
-    }
-
-    footer {
-      padding: 34px 0 52px;
-      border-top: 1px solid var(--border);
-      background: rgba(17,17,24,0.5);
-    }
-    .footer-top,
-    .footer-bottom {
+    .showcase-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(6, 9, 14, 0.58);
+      backdrop-filter: blur(14px);
     }
-    .footer-bottom {
-      margin-top: 26px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-    .footer-nav {
+
+    .dots {
       display: flex;
-      gap: 24px;
-      list-style: none;
+      gap: 0.45rem;
+    }
+
+    .dots i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .dots i:first-child { background: rgba(255,255,255,0.44); }
+    .dots i:last-child { background: var(--accent); }
+
+    .window-title {
+      color: var(--soft);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      min-height: 22rem;
+    }
+
+    .showcase-copy,
+    .showcase-side {
+      padding: clamp(1.15rem, 2vw, 1.5rem);
+    }
+
+    .showcase-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .micro-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .showcase-copy h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      max-width: 10ch;
+    }
+
+    .showcase-copy p,
+    .showcase-note,
+    .section-copy p,
+    .card p,
+    .timeline p,
+    .faq-card p,
+    .footer-copy p {
       margin: 0;
-      padding: 0;
-    }
-    .footer-nav a { color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .footer-nav a:hover { color: var(--text); }
-    .footer-meta { color: var(--soft); font-size: 10px; }
-
-    [data-parallax] { will-change: transform; }
-
-    @keyframes riseIn {
-      from { transform: translateY(110%); opacity: .2; }
-      to { transform: translateY(0%); opacity: 1; }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes drift {
-      0%, 100% { transform: translate3d(0,0,0) rotateX(0deg) rotateY(0deg); }
-      50% { transform: translate3d(0,-14px,0) rotateX(8deg) rotateY(-6deg); }
-    }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+      color: var(--soft);
+      line-height: 1.8;
     }
 
-    @supports (animation-timeline: view()) {
-      .scroll-in {
-        animation: softReveal linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 35%;
+    .metric-rail {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--soft);
+    }
+
+    .metric strong {
+      font-family: 'Prata', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #fff2d2;
+    }
+
+    .showcase-side {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .signal {
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .signal strong {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .signal-value {
+      font-family: 'Prata', serif;
+      font-size: 2.1rem;
+      color: #fff8eb;
+      margin-bottom: 0.45rem;
+    }
+
+    .signal p {
+      color: var(--soft);
+      line-height: 1.7;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .signal-line {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .signal-line::before {
+      content: "";
+      display: block;
+      height: 100%;
+      width: var(--fill, 70%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(103,167,255,0.4), var(--accent));
+      box-shadow: 0 0 22px rgba(216, 179, 106, 0.3);
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.3rem, 5vw, 4.75rem);
+      max-width: 12ch;
+    }
+
+    .section-copy {
+      justify-self: end;
+      max-width: 34rem;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .story-panel,
+    .card,
+    .timeline,
+    .proof-card,
+    .faq-card,
+    .cta-panel {
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        rgba(8, 11, 16, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    .story-panel {
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      position: relative;
+      overflow: hidden;
+      min-height: 25rem;
+    }
+
+    .story-panel.primary {
+      background:
+        radial-gradient(circle at 72% 20%, rgba(216,179,106,0.15), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        rgba(8,11,16,0.92);
+    }
+
+    .story-panel.secondary {
+      display: grid;
+      gap: 1rem;
+      align-content: space-between;
+    }
+
+    .story-index {
+      color: rgba(255,255,255,0.28);
+      font-family: 'Prata', serif;
+      font-size: clamp(3.5rem, 7vw, 5rem);
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    .story-panel h3,
+    .card h3,
+    .timeline h3,
+    .proof-card h3,
+    .cta-panel h2,
+    .faq-card h3 {
+      font-family: 'Prata', serif;
+      font-weight: 400;
+      margin: 0 0 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .story-panel h3 { font-size: clamp(1.7rem, 3vw, 2.35rem); max-width: 12ch; }
+    .story-line {
+      margin-top: 2rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .story-step {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--soft);
+    }
+
+    .story-step span:first-child {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      padding: clamp(1.2rem, 2vw, 1.5rem);
+      position: relative;
+      overflow: hidden;
+      min-height: 18rem;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto -15% -35% auto;
+      width: 12rem;
+      height: 12rem;
+      background: radial-gradient(circle, rgba(216,179,106,0.16), transparent 70%);
+      filter: blur(12px);
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-large { grid-column: span 7; }
+    .card-mid { grid-column: span 5; }
+    .card-third { grid-column: span 4; min-height: 15.5rem; }
+    .card-tall { min-height: 20rem; }
+
+    .card-label,
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-label::before,
+    .mini-label::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .card h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); max-width: 12ch; }
+    .card p { max-width: 28rem; }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--soft);
+      font-size: 0.83rem;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .proof-card {
+      padding: 1.35rem;
+      min-height: 16rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proof-card h3 {
+      font-size: 2.5rem;
+      color: #fff3d3;
+      margin-bottom: 0.55rem;
+    }
+
+    .proof-card strong {
+      display: block;
+      margin-bottom: 0.9rem;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .timeline {
+      padding: 1.4rem;
+      min-height: 18rem;
+    }
+
+    .timeline-step {
+      width: fit-content;
+      font-family: 'Prata', serif;
+      font-size: 2rem;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1.1rem;
+    }
+
+    .timeline h3 { font-size: 1.8rem; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .faq-card {
+      padding: 1.35rem;
+      min-height: 15rem;
+    }
+
+    .faq-card h3 { font-size: 1.45rem; }
+
+    .cta-wrap {
+      padding: 0 0 6rem;
+    }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(103,167,255,0.18), transparent 24%),
+        radial-gradient(circle at 80% 30%, rgba(216,179,106,0.16), transparent 22%),
+        linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03)),
+        rgba(8,11,16,0.94);
+    }
+
+    .cta-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -6% -30% auto;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(216,179,106,0.18), transparent 65%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      max-width: 10ch;
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 1rem;
+      justify-items: start;
+    }
+
+    footer {
+      padding: 0 0 2.5rem;
+    }
+
+    .footer-row {
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 800ms cubic-bezier(.19,1,.22,1), transform 800ms cubic-bezier(.19,1,.22,1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .section-head,
+      .story-grid,
+      .cta-content,
+      .showcase-grid,
+      .proof-grid,
+      .timeline-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
       }
-      @keyframes softReveal {
-        from { opacity: .55; transform: translateY(24px); }
-        to { opacity: 1; transform: translateY(0); }
+
+      .showcase-copy { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .section-copy { justify-self: start; }
+      .proof-card,
+      .timeline,
+      .faq-card { min-height: auto; }
+      .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-large,
+      .card-mid,
+      .card-third { grid-column: span 6; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .header-row { min-height: 72px; }
+      .nav {
+        position: fixed;
+        left: 1rem;
+        right: 1rem;
+        top: 78px;
+        padding: 1rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(7, 10, 15, 0.96);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 220ms ease, transform 220ms ease;
       }
+
+      .nav.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links,
+      .hero-meta,
+      .proof-grid,
+      .timeline-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .nav .btn { width: 100%; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .site-header .btn.desktop-only,
+      .nav-links.desktop-only { display: none; }
+      .hero { padding-top: 1rem; }
+      .hero-grid { min-height: auto; }
+      h1 { font-size: clamp(3.1rem, 14vw, 4.6rem); }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { width: 100%; }
+      .hero-meta { display: grid; }
+      .showcase-window { min-height: auto; }
+      .card-large,
+      .card-mid,
+      .card-third { grid-column: 1 / -1; }
+      .container { width: min(calc(100% - 1.1rem), var(--max)); }
+      .hero-shell,
+      .story-panel,
+      .card,
+      .proof-card,
+      .timeline,
+      .faq-card,
+      .cta-panel { border-radius: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-      .marquee-track { animation: none; }
-      .kinetic-word { animation: none; }
-      .hero-title .line,
-      .hero-lead,
-      .hero-actions { animation: none; }
-    }
-
-    @media (max-width: 1100px) {
-      .hero-grid,
-      .services-head,
-      .process-head,
-      .about-head,
-      .contact-head,
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-side { min-height: auto; }
-      .hero-card { margin-left: 0; }
-      .service.large { grid-column: span 12; }
-      .service.small { grid-column: span 6; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .process-timeline { grid-template-columns: 1fr; gap: 32px; }
-      .process-timeline::before { display: none; }
-      .step p { max-width: none; }
-    }
-
-    @media (max-width: 760px) {
-      .container { width: min(calc(100% - 28px), var(--max)); }
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: inline-flex; }
-      .section { padding: 82px 0; }
-      .hero { padding: 26px 0 62px; }
-      .hero-title {
-        font-size: clamp(64px, 22vw, 112px);
-        line-height: .86;
-      }
-      .hero-title .line { white-space: normal; }
-      .hero-lead,
-      .section-copy,
-      .about-panel p,
-      .contact-panel p { font-size: 15px; }
-      .hero-card-grid,
-      .stats-grid,
-      .services-grid { grid-template-columns: 1fr; }
-      .service.large,
-      .service.small { grid-column: span 1; min-height: auto; }
-      .stat { border-right: 0; border-bottom: 1px solid var(--border); padding: 34px 18px; }
-      .stat:last-child { border-bottom: 0; }
-      .footer-top, .footer-bottom { align-items: flex-start; }
-      .footer-nav { flex-direction: column; gap: 12px; }
-      .kinetic-stack { opacity: .7; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="noise"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-glow"></div>
 
-  <div class="site">
-    <nav class="nav" id="nav">
-      <div class="container nav-inner">
-        <a href="#hero" class="brand" aria-label="Nordic Webbpartner">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="1" y="1" width="46" height="46" rx="14" fill="#111118" stroke="rgba(255,255,255,0.08)"/>
-            <path d="M11 34V13L23 30V13" stroke="#f0ede6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M24 18L37 13V34" stroke="#00e5a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="36.5" cy="34.5" r="2.5" fill="#00e5a0"/>
-          </svg>
-          <span class="brand-text">Nordic <span>Webbpartner</span></span>
-        </a>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Nordic Webbpartner startsida">
+        <div class="brand-mark">N</div>
+        <div class="brand-copy">
+          <span class="brand-name">Nordic</span>
+          <strong>Webbpartner</strong>
+        </div>
+      </a>
 
-        <ul class="nav-links">
-          <li><a href="#tjanster">Tjänster</a></li>
-          <li><a href="#om-oss">Om oss</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
 
-        <a href="#kontakt" class="nav-cta">Starta ett projekt →</a>
+      <nav class="nav" id="siteNav">
+        <div class="nav-links">
+          <a href="#services">Tjänster</a>
+          <a href="#proof">Varför vi känns dyrare</a>
+          <a href="#process">Process</a>
+          <a href="#questions">Vanliga frågor</a>
+        </div>
+        <a class="btn" href="#contact">Kontakta oss för offert</a>
+      </nav>
+    </div>
+  </header>
 
-        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-panel" aria-label="Öppna meny">
-          <span class="hamburger-lines"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-      <div class="mobile-panel container" id="mobile-panel">
-        <a class="mobile-link" href="#tjanster">Tjänster</a>
-        <a class="mobile-link" href="#om-oss">Om oss</a>
-        <a class="mobile-link" href="#kontakt">Kontakt</a>
-        <a class="mobile-link" href="#kontakt">Starta ett projekt →</a>
-      </div>
-    </nav>
-
-    <main>
-      <section class="hero" id="hero">
-        <div class="container hero-grid">
+  <main>
+    <section class="hero">
+      <div class="container hero-shell reveal">
+        <div class="hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow" data-content="hero.eyebrow">Dark editorial / svensk webbstudio</span>
-            <h1 class="hero-title">
-              <span class="line" data-content="hero.line1">Vi bygger</span>
-              <span class="line" data-content="hero.line2">hemsidor som</span>
-              <span class="line"><em data-content="hero.line3">konverterar.</em></span>
+            <div class="eyebrow">Mörk premium-webb för svenska företag</div>
+            <h1>
+              Vi bygger <span>hemsidor som</span> <em>tar mer plats än konkurrenterna.</em>
             </h1>
-            <p class="hero-lead" data-content="hero.lead">För lokala svenska företag som vill se lika professionella ut online som de faktiskt är i verkligheten. Snabbt, skarpt och enkelt att redigera efteråt.</p>
+            <p class="hero-lead">
+              För företag som vill kännas skarpa, etablerade och självsäkra från första scroll. Nordic Webbpartner skapar mobilanpassade hemsidor med mer närvaro, bättre hierarki och en design som faktiskt känns dyr.
+            </p>
             <div class="hero-actions">
-              <a class="button" href="#kontakt" data-content="hero.primaryCta">Starta ett projekt →</a>
-              <a class="ghost-button" href="#processen" data-content="hero.secondaryCta">Se hur det funkar →</a>
+              <a class="btn" href="#contact">Kontakta oss för offert</a>
+              <a class="ghost-btn" href="#services">Se vad som ingår</a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-stat">
+                <strong>72h</strong>
+                <span>När briefen sitter kan riktning bli synlig snabbt.</span>
+              </div>
+              <div class="hero-stat">
+                <strong>375px</strong>
+                <span>Varje layout måste kännas premium även i handen.</span>
+              </div>
+              <div class="hero-stat">
+                <strong>01</strong>
+                <span>En tydlig visuell riktning istället för generisk mallkänsla.</span>
+              </div>
             </div>
           </div>
 
-          <div class="hero-side">
-            <div class="kinetic-stack" aria-hidden="true">
-              <div class="kinetic-word" data-parallax="18">SERIÖST</div>
-              <div class="kinetic-word" data-parallax="28">SNABBT</div>
-              <div class="kinetic-word" data-parallax="14">TYDLIGT</div>
-            </div>
-            <div class="hero-card scroll-in">
-              <div class="meta" data-content="hero.cardMeta">Vad du får</div>
-              <h2 data-content="hero.cardTitle">En hemsida som känns modern från första sekunden — och är lätt att hålla levande efter lansering.</h2>
-              <div class="hero-card-grid">
-                <div class="mini">
-                  <strong>72h</strong>
-                  <span>Snabb leverans när riktningen är tydlig.</span>
+          <div class="hero-scene">
+            <div class="scene-card">
+              <div class="beam"></div>
+              <div class="scene-top">
+                <div>
+                  <div class="scene-tag">Creative studio meets elite tech brand</div>
                 </div>
-                <div class="mini">
-                  <strong>CMS</strong>
-                  <span>Redigera text och innehåll utan friktion.</span>
+                <div class="scene-chip">Live direction</div>
+              </div>
+
+              <div class="showcase">
+                <div class="showcase-window">
+                  <div class="showcase-nav">
+                    <div class="dots"><i></i><i></i><i></i></div>
+                    <div class="window-title">Nordic Webbpartner / Conversion-first presence</div>
+                  </div>
+                  <div class="showcase-grid">
+                    <div class="showcase-copy">
+                      <div>
+                        <span class="micro-label">Första intrycket</span>
+                        <h2>Mer pondus. Mindre mall.</h2>
+                        <p>En hemsida ska inte bara informera. Den ska skapa förtroende innan någon hunnit jämföra pris, läsa recensioner eller klicka vidare. Där börjar vår fördel.</p>
+                      </div>
+                      <div class="metric-rail">
+                        <div class="metric"><span>Designhierarki</span> <strong>Knivskarp</strong></div>
+                        <div class="metric"><span>Mobilupplevelse</span> <strong>Byggd först</strong></div>
+                        <div class="metric"><span>Intryck</span> <strong>Tyngre direkt</strong></div>
+                      </div>
+                    </div>
+                    <div class="showcase-side">
+                      <div class="signal">
+                        <strong>Signal 01</strong>
+                        <div class="signal-value">High trust</div>
+                        <p>Rätt typografi, rätt kontrast, rätt spacing och rätt tempo i innehållet gör att sidan känns etablerad istället för improviserad.</p>
+                        <div class="signal-line" style="--fill: 88%"></div>
+                      </div>
+                      <div class="signal">
+                        <strong>Signal 02</strong>
+                        <div class="signal-value">Zero fluff</div>
+                        <p>Vi kapar generiska block, fyller tomrummet med riktning och bygger en sida som känns genomtänkt hela vägen.</p>
+                        <div class="signal-line" style="--fill: 79%"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="mini">
-                  <strong>SEO</strong>
-                  <span>Grundoptimerad för synlighet från start.</span>
-                </div>
-                <div class="mini">
-                  <strong>Mobil</strong>
-                  <span>Byggd först för skärmen kunderna faktiskt använder.</span>
-                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="marquee" aria-label="Branscher vi jobbar med">
-        <div class="marquee-track">
-          <span>Restauranger</span><span>Frisörer</span><span>Hantverkare</span><span>Butiker</span><span>Tandläkare</span><span>Gym</span><span>Skönhetssalonger</span><span>Bilverkstäder</span>
-          <span>Restauranger</span><span>Frisörer</span><span>Hantverkare</span><span>Butiker</span><span>Tandläkare</span><span>Gym</span><span>Skönhetssalonger</span><span>Bilverkstäder</span>
-        </div>
-      </section>
-
-      <section class="section" id="tjanster">
-        <div class="container">
-          <div class="services-head scroll-in">
-            <div>
-              <span class="eyebrow" data-content="services.eyebrow">Tjänster</span>
-              <h2 class="section-title">Byggt för <em data-content="services.titleEm">förtroende</em><span data-content="services.titleRest">, tydlighet och fler affärer.</span></h2>
-            </div>
-            <p class="section-copy" data-content="services.copy">Vi gör inte generiska mallar. Varje sida formas för att få ditt erbjudande att kännas skarpt, etablerat och lätt att välja.</p>
-          </div>
-
-          <div class="services-grid">
-            <article class="service large scroll-in">
-              <span class="service-index">01</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M7 3v6M17 3v6M5 18l4-4 3 3 6-6 1 1"/></svg>
-              </div>
-              <h3>Webbdesign</h3>
-              <p>Skapad från grunden för att kännas genomtänkt, seriös och självklar för rätt kund. Inget stock-byråstuk. Ingen startup-mall.</p>
-            </article>
-
-            <article class="service small scroll-in">
-              <span class="service-index">02</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>
-              </div>
-              <h3>CMS</h3>
-              <p>Du ska kunna uppdatera text, rubriker och innehåll själv när verksamheten utvecklas.</p>
-            </article>
-
-            <article class="service small scroll-in">
-              <span class="service-index">03</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M7 4h10M9 20h6M8 4v16m8-16v16M5 8h14M5 16h14"/></svg>
-              </div>
-              <h3>Mobilanpassad</h3>
-              <p>Designad mobile-first så att sidan känns premium även på 375px, inte bara på stor skärm.</p>
-            </article>
-
-            <article class="service small scroll-in">
-              <span class="service-index">04</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M10 14 21 3M21 3h-7M21 3v7M3 11a8 8 0 1 0 8-8"/></svg>
-              </div>
-              <h3>SEO</h3>
-              <p>Rätt struktur, metadata och teknisk grund så att du har bättre chans att bli hittad lokalt.</p>
-            </article>
-
-            <article class="service small scroll-in">
-              <span class="service-index">05</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 6v6l4 2M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20Z"/></svg>
-              </div>
-              <h3>Snabb leverans</h3>
-              <p>När innehåll och riktning är tydliga kan vi gå från brief till live utan onödig väntan.</p>
-            </article>
-
-            <article class="service large scroll-in">
-              <span class="service-index">06</span>
-              <div class="service-icon">
-                <svg viewBox="0 0 24 24"><path d="M4 20 20 4M8 4h12v12M4 8v12h12"/></svg>
-              </div>
-              <h3>Skräddarsydd design</h3>
-              <p>För företag som vill se etablerade ut, inte som om de laddat ner samma lösning som alla andra. Vi bygger runt din verksamhet, ditt erbjudande och dina kunder.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="stats-wrap" aria-label="Nyckeltal">
-        <div class="container stats-grid">
-          <div class="stat scroll-in">
-            <span class="stat-value">72h</span>
-            <span class="stat-label">Snabb leverans när briefen sitter</span>
-          </div>
-          <div class="stat scroll-in">
-            <span class="stat-value">3</span>
-            <span class="stat-label">Steg från uppstart till lansering</span>
-          </div>
-          <div class="stat scroll-in">
-            <span class="stat-value">100%</span>
-            <span class="stat-label">Mobilfokus i varje layout</span>
-          </div>
-          <div class="stat scroll-in">
-            <span class="stat-value">1</span>
-            <span class="stat-label">Tydlig riktning för varje företag</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="processen">
-        <div class="container">
-          <div class="process-head scroll-in">
-            <div>
-              <span class="eyebrow" data-content="process.eyebrow">Processen</span>
-              <h2 class="section-title"><span data-content="process.titlePrefix">Rakt, snabbt och </span><em data-content="process.titleEm">utan fluff</em><span data-content="process.titleSuffix">.</span></h2>
-            </div>
-            <p class="section-copy" data-content="process.copy">Vi håller processen enkel så att du vet exakt vad som händer, när sidan är klar och vad som behövs från dig.</p>
-          </div>
-
-          <div class="process-timeline">
-            <article class="step scroll-in">
-              <div class="step-orb">01</div>
-              <span class="step-day">Dag 1</span>
-              <h3>Brief &amp; research</h3>
-              <p>Vi sätter riktning, går igenom mål, innehåll och vad som måste kännas tydligt från första intrycket.</p>
-            </article>
-            <article class="step scroll-in">
-              <div class="step-orb">02</div>
-              <span class="step-day">Dag 2–3</span>
-              <h3>Design &amp; bygg</h3>
-              <p>Vi skapar sidan, finslipar hierarki, responsivitet och detaljer — så att det ser premium ut på riktigt.</p>
-            </article>
-            <article class="step scroll-in">
-              <div class="step-orb">03</div>
-              <span class="step-day">Dag 4</span>
-              <h3>Lansering &amp; inlärning</h3>
-              <p>När allt sitter går sidan live och du får en tydlig väg in i hur du uppdaterar innehållet framåt.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="om-oss">
-        <div class="container">
-          <div class="about-head scroll-in">
-            <div>
-              <span class="eyebrow" data-content="about.eyebrow">Om oss</span>
-              <h2 class="section-title"><span data-content="about.titlePrefix">En ung svensk webbyrå med </span><em data-content="about.titleEm">hungrig precision</em><span data-content="about.titleSuffix">.</span></h2>
-            </div>
-            <p class="section-copy" data-content="about.copy">Vi fokuserar på lokala SME-företag som behöver en starkare digital närvaro — utan att fastna i byråprocesser som är större än själva problemet.</p>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-panel scroll-in">
-              <p><strong data-content="about.bodyBrand">Nordic Webbpartner</strong><span data-content="about.bodyText"> bygger hemsidor för restauranger, hantverkare, frisörer, butiker och andra svenska företag som vill bli valda snabbare online. Vi jobbar med tydlighet, modern känsla och snabb leverans — men utan att kompromissa med kvaliteten i uttrycket. Målet är enkelt: när någon landar på din sida ska den kännas genomtänkt, trygg och professionell direkt.</span></p>
-              <div class="tags">
-                <span class="tag">Svenska SME</span>
-                <span class="tag">Snabbt men genomtänkt</span>
-                <span class="tag">Studio dark</span>
-                <span class="tag">Redigerbart efteråt</span>
-              </div>
-            </div>
-
-            <div class="about-stack scroll-in">
-              <div class="about-card">
-                <h4>Snabba leveranser</h4>
-                <p>När verksamheten behöver synas nu, inte om tre månader.</p>
-              </div>
-              <div class="about-card">
-                <h4>Lokalt fokus</h4>
-                <p>Vi bygger för företag som konkurrerar i verkliga svenska marknader, inte i pitch decks.</p>
-              </div>
-              <div class="about-card">
-                <h4>Tydlig struktur</h4>
-                <p>Rätt ordning, rätt tyngd, rätt känsla — så att besökaren förstår och går vidare.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section ctsec" id="kontakt">
-        <div class="container">
-          <div class="contact-head scroll-in">
-            <div>
-              <span class="eyebrow" data-content="contact.eyebrow">Kontakt</span>
-              <h2 class="section-title"><span data-content="contact.titlePrefix">Redo att ge ditt företag en </span><em data-content="contact.titleEm">starkare närvaro</em><span data-content="contact.titleSuffix">?</span></h2>
-            </div>
-            <p class="section-copy" data-content="contact.copy">Berätta kort om din verksamhet och vad du vill uppnå. Vi återkommer med en riktning som känns tydlig från start. För pris: kontakta oss för offert.</p>
-          </div>
-
-          <div class="contact-grid">
-            <div class="contact-panel scroll-in">
-              <p data-content="contact.directText">Vill du hellre ta det direkt? Ring eller maila. Vi gillar raka beslut, tydliga briefar och företag som vill se skarpa ut online.</p>
-              <div class="contact-links">
-                <a class="contact-link" href="tel:+46700000000">
-                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.72 19.72 0 0 1-8.59-3.07 19.28 19.28 0 0 1-6-6A19.72 19.72 0 0 1 2.16 4.18 2 2 0 0 1 4.15 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.24a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"/></svg>
-                  <span data-content="contact.phoneLabel">Ring oss</span> — <span data-content="contact.phone">+46 70 000 00 00</span>
-                </a>
-                <a class="contact-link" href="mailto:hej@nordicwebbpartner.se">
-                  <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-                  <span data-content="contact.emailLabel">Maila oss</span> — <span data-content="contact.email">hej@nordicwebbpartner.se</span>
-                </a>
-              </div>
-              <div class="contact-cta">
-                <h3 data-content="contact.offerTitle">Kontakta oss för offert.</h3>
-                <p data-content="contact.offerText">Vi återkommer med en tydlig rekommendation, tidsram och nästa steg.</p>
-              </div>
-            </div>
-
-            <div class="form-panel scroll-in">
-              <form action="#" class="form-grid">
-                <div class="field">
-                  <label for="name">Namn</label>
-                  <input id="name" name="name" type="text" placeholder="Ditt namn" />
-                </div>
-                <div class="field">
-                  <label for="email">E-post</label>
-                  <input id="email" name="email" type="email" placeholder="din@email.se" />
-                </div>
-                <div class="field">
-                  <label for="project">Berätta om ditt projekt</label>
-                  <textarea id="project" name="project" placeholder="Vad gör ni idag, vad behöver ni hjälp med och hur snabbt vill ni komma live?"></textarea>
-                </div>
-                <button class="button" type="submit">Skicka förfrågan →</button>
-                <p class="form-note">Formuläret är en designprototyp och skickar inget i denna version.</p>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <div class="footer-top">
-          <a href="#hero" class="brand" aria-label="Nordic Webbpartner footer">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="1" y="1" width="46" height="46" rx="14" fill="#111118" stroke="rgba(255,255,255,0.08)"/>
-              <path d="M11 34V13L23 30V13" stroke="#f0ede6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M24 18L37 13V34" stroke="#00e5a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="36.5" cy="34.5" r="2.5" fill="#00e5a0"/>
-            </svg>
-            <span class="brand-text">Nordic <span>Webbpartner</span></span>
-          </a>
-          <ul class="footer-nav">
-            <li><a href="#tjanster">Tjänster</a></li>
-            <li><a href="#om-oss">Om oss</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-          </ul>
-        </div>
-        <div class="footer-bottom">
-          <div class="footer-meta" data-content="footer.copyright">© 2025 Nordic Webbpartner. Alla rättigheter förbehållna.</div>
-          <div class="footer-meta" data-content="footer.tagline">Studio-dark / editorial tech / mobile-first</div>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Positionering</span>
+            <h2>Vi gör att små och medelstora företag känns större än de är.</h2>
+          </div>
+          <div class="section-copy">
+            <p>När designen är rätt känns verksamheten mer seriös, mer välsorterad och mer självklar att kontakta. Det är exakt därför vi fokuserar på helhetsintryck istället för standardblock som alla redan sett.</p>
+          </div>
+        </div>
+
+        <div class="story-grid reveal">
+          <article class="story-panel primary">
+            <div class="story-index">01</div>
+            <h3>Första sekunden avgör om du känns etablerad eller utbytbar.</h3>
+            <p>Din hemsida ska bära samma nivå som ditt företag gör i verkligheten. Inte kännas som en snabb mall, en startup-demo eller ett hopplock av generiska komponenter.</p>
+            <div class="story-line">
+              <div class="story-step">
+                <span>Riktning</span>
+                <span>En tydlig visuell identitet med tyngd.</span>
+              </div>
+              <div class="story-step">
+                <span>Tempo</span>
+                <span>Sections som leder ögat istället för att staplas på varandra.</span>
+              </div>
+              <div class="story-step">
+                <span>Resultat</span>
+                <span>En sida som känns mer premium innan någon hinner läsa allt.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-panel secondary">
+            <div>
+              <div class="mini-label">För svenska företag</div>
+              <h3>Professionella hemsidor utan startup-kostym.</h3>
+              <p>Vi bygger för restauranger, frisörer, hantverkare, butiker, kliniker, gym och andra verksamheter som behöver se trygga, moderna och vassa ut online.</p>
+            </div>
+            <div>
+              <div class="mini-label">Ingen prislista</div>
+              <p>Varje företag har olika behov, innehåll och ambitionsnivå. Därför gäller samma sak här: <strong>Kontakta oss för offert.</strong></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Tjänster</span>
+            <h2>Inte generiska SaaS-kort. Faktiska byggstenar för ett starkare intryck.</h2>
+          </div>
+          <div class="section-copy">
+            <p>Varje del är vald för att göra sidan skarpare, tydligare och mer övertygande. Vi bygger inte bara snyggare. Vi bygger mer självklart.</p>
+          </div>
+        </div>
+
+        <div class="services-layout">
+          <article class="card card-large reveal">
+            <div class="card-label">Webbdesign</div>
+            <h3>Designad för att kännas dyr, självsäker och lätt att lita på.</h3>
+            <p>Vi skapar en visuell riktning som passar verksamheten — med bättre typografi, större närvaro, starkare komposition och ett första intryck som håller hela vägen ner på sidan.</p>
+            <div class="card-footer">
+              <span class="pill">Typografi med karaktär</span>
+              <span class="pill">Mörk premium-känsla</span>
+              <span class="pill">Tydlig hierarki</span>
+            </div>
+          </article>
+
+          <article class="card card-mid reveal">
+            <div class="card-label">CMS</div>
+            <h3>Du ska kunna ändra innehåll utan att förstöra helheten.</h3>
+            <p>Rubriker, texter och innehåll ska gå att uppdatera när företaget växer. Designen ska fortfarande hålla ihop.</p>
+            <div class="card-footer">
+              <span class="pill">Flexibel struktur</span>
+              <span class="pill">Redigerbart innehåll</span>
+            </div>
+          </article>
+
+          <article class="card card-third card-tall reveal">
+            <div class="card-label">Mobilanpassning</div>
+            <h3>375px är inte en kompromiss.</h3>
+            <p>Vi bygger mobile-first så att hemsidan känns lika välregisserad på telefon som på en stor skärm.</p>
+          </article>
+
+          <article class="card card-third reveal">
+            <div class="card-label">SEO-grund</div>
+            <h3>Bättre struktur för att bli hittad lokalt.</h3>
+            <p>Rätt metadata, semantik och teknisk bas gör det lättare att synas för rätt kunder i rätt område.</p>
+          </article>
+
+          <article class="card card-third reveal">
+            <div class="card-label">Lanseringstempo</div>
+            <h3>Snabbt när riktningen är tydlig.</h3>
+            <p>När brief och innehåll sitter kan vi gå från uppstart till live utan onödig friktion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Social proof / signaler</span>
+            <h2>Starkare signaler. Mer förtroende. Mindre tvekan.</h2>
+          </div>
+          <div class="section-copy">
+            <p>Det här är inte statistik för statistikens skull. Det är tydliga signaler om hur vi tänker: snabbt, precist och med mobilfokus i centrum.</p>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card reveal">
+            <h3>72h</h3>
+            <strong>Snabb leverans när briefen sitter</strong>
+            <p>När riktning, budskap och innehåll är tydliga kan resultatet börja kännas premium väldigt snabbt.</p>
+          </article>
+          <article class="proof-card reveal">
+            <h3>3</h3>
+            <strong>Steg från uppstart till lansering</strong>
+            <p>Vi håller processen skarp: research, design & bygg, lansering med tydlig överlämning.</p>
+          </article>
+          <article class="proof-card reveal">
+            <h3>100%</h3>
+            <strong>Mobilfokus i varje layout</strong>
+            <p>Ingenting får kännas som en desktop-sida som krympts ner i efterhand.</p>
+          </article>
+          <article class="proof-card reveal">
+            <h3>01</h3>
+            <strong>Riktning per företag</strong>
+            <p>Varje verksamhet får en egen tonalitet och ett eget visuellt uttryck. Inte samma mall i ny färg.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Process</span>
+            <h2>Tre steg. Inga dimridåer. Bara tydlig rörelse framåt.</h2>
+          </div>
+          <div class="section-copy">
+            <p>Vi jobbar snabbt men inte slarvigt. Allt handlar om att få rätt känsla tidigt, så att resten av sidan kan byggas med precision.</p>
+          </div>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="timeline reveal">
+            <div class="timeline-step">01</div>
+            <h3>Brief & research</h3>
+            <p>Vi sätter riktning, går igenom mål, innehåll och vilka signaler sidan måste bära från första intrycket.</p>
+          </article>
+          <article class="timeline reveal">
+            <div class="timeline-step">02</div>
+            <h3>Design & bygg</h3>
+            <p>Vi formar hierarki, känsla, mobilupplevelse och detaljer tills allt känns genomtänkt — inte bara klart.</p>
+          </article>
+          <article class="timeline reveal">
+            <div class="timeline-step">03</div>
+            <h3>Lansering & inlärning</h3>
+            <p>När allt sitter går sidan live och du får en tydlig väg in i hur innehållet kan uppdateras vidare.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="questions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Vanliga frågor</span>
+            <h2>För företag som vill ha något skarpare än standard.</h2>
+          </div>
+          <div class="section-copy">
+            <p>Det vanligaste vi möter är inte för lite ambition — det är för många sidor som ser okej ut men inte känns minnesvärda. Där gör vi skillnad.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-card reveal">
+            <h3>Passar det här bara techbolag?</h3>
+            <p>Nej. Vi lånar pondus från premium-tech och kreativ studio-estetik, men anpassar uttrycket för svenska lokala företag som vill kännas mer professionella online.</p>
+          </article>
+          <article class="faq-card reveal">
+            <h3>Kan sidan bli för experimentell?</h3>
+            <p>Inte om den är rätt byggd. Vårt mål är inte att vara konstiga. Målet är att vara tydliga, dyra och minnesvärda utan att bli röriga.</p>
+          </article>
+          <article class="faq-card reveal">
+            <h3>Kan ni bygga utan prislista?</h3>
+            <p>Ja. Vi säljer hellre på förtroende, känsla och precision än på att stapla paket. Om pris ska nämnas gäller samma sak: <strong>Kontakta oss för offert.</strong></p>
+          </article>
+          <article class="faq-card reveal">
+            <h3>Vad är viktigast för resultatet?</h3>
+            <p>Rätt riktning. När typografi, spacing, budskap och mobilupplevelse arbetar tillsammans börjar sidan kännas självklar — och då känns företaget starkare också.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-content">
+            <div>
+              <span class="section-kicker">Kontakta oss</span>
+              <h2>Dags att ge företaget en hemsida som bär sin egen tyngd.</h2>
+            </div>
+            <div class="cta-stack footer-copy">
+              <p>Om ni vill se mer etablerade, mer genomtänkta och mer premium ut online än idag, då är nästa steg enkelt.</p>
+              <a class="btn" href="mailto:hej@nordicwebbpartner.se">Kontakta oss för offert</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>Nordic Webbpartner</div>
+      <div>Professionella hemsidor för svenska företag.</div>
+    </div>
+  </footer>
 
   <script>
-    const nav = document.getElementById('nav');
-    const burger = document.getElementById('hamburger');
-    const mobilePanel = document.getElementById('mobile-panel');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const header = document.querySelector('.site-header');
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('siteNav');
+    const navLinks = [...nav.querySelectorAll('a')];
 
-    const setNav = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 16);
+    const syncHeader = () => {
+      header.classList.toggle('scrolled', window.scrollY > 18);
     };
-    setNav();
-    window.addEventListener('scroll', setNav, { passive: true });
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
 
-    burger.addEventListener('click', () => {
-      const open = mobilePanel.classList.toggle('open');
-      burger.classList.toggle('active', open);
-      burger.setAttribute('aria-expanded', String(open));
-    });
-    mobileLinks.forEach(link => link.addEventListener('click', () => {
-      mobilePanel.classList.remove('open');
-      burger.classList.remove('active');
-      burger.setAttribute('aria-expanded', 'false');
-    }));
-
-    if (window.matchMedia('(pointer:fine)').matches) {
-      const dot = document.querySelector('.cursor-dot');
-      const ring = document.querySelector('.cursor-ring');
-      const glow = document.querySelector('.cursor-glow');
-      let x = window.innerWidth / 2, y = window.innerHeight / 2;
-      let rx = x, ry = y, gx = x, gy = y;
-
-      window.addEventListener('mousemove', (e) => {
-        x = e.clientX;
-        y = e.clientY;
-        dot.style.left = x + 'px';
-        dot.style.top = y + 'px';
-      }, { passive: true });
-
-      const loop = () => {
-        rx += (x - rx) * 0.18;
-        ry += (y - ry) * 0.18;
-        gx += (x - gx) * 0.08;
-        gy += (y - gy) * 0.08;
-        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-        glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
-        requestAnimationFrame(loop);
-      };
-      loop();
-
-      const hoverables = document.querySelectorAll('a, button, input, textarea, .service');
-      hoverables.forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
     }
 
-
-
-    const getContentValue = (obj, path) => path.split('.').reduce((acc, key) => acc && acc[key] !== undefined ? acc[key] : undefined, obj);
-
-    fetch('./content.json')
-      .then(res => res.ok ? res.json() : Promise.reject(new Error(`content.json ${res.status}`)))
-      .then(content => {
-        document.querySelectorAll('[data-content]').forEach(el => {
-          const value = getContentValue(content, el.dataset.content);
-          if (typeof value === 'string') el.textContent = value;
-        });
-        document.querySelectorAll('[data-content-attr]').forEach(el => {
-          const [path, attr] = el.dataset.contentAttr.split(':');
-          const value = getContentValue(content, path);
-          if (typeof value === 'string') el.setAttribute(attr, value);
-        });
-        const phoneLink = document.querySelector('a[href^="tel:"]');
-        const emailLink = document.querySelector('a[href^="mailto:"]');
-        const phone = getContentValue(content, 'contact.phone');
-        const email = getContentValue(content, 'contact.email');
-        if (phoneLink && typeof phone === 'string') phoneLink.href = 'tel:' + phone.replace(/[^+\d]/g, '');
-        if (emailLink && typeof email === 'string') emailLink.href = 'mailto:' + email;
-      })
-      .catch(() => {});
-
-    const parallaxItems = document.querySelectorAll('[data-parallax]');
-    window.addEventListener('mousemove', (e) => {
-      const px = (e.clientX / window.innerWidth - 0.5);
-      const py = (e.clientY / window.innerHeight - 0.5);
-      parallaxItems.forEach(item => {
-        const depth = Number(item.dataset.parallax || 12);
-        item.style.transform = `translate(${px * depth}px, ${py * depth}px)`;
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
       });
-    }, { passive: true });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+    document.querySelectorAll('.reveal').forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index * 40, 220)}ms`;
+      observer.observe(element);
+    });
   </script>
 </body>
 </html>
